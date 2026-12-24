@@ -1,0 +1,21 @@
+name: Check settlement analysis
+on:
+  push:
+    paths: ['index.html', '.github/tests/**', '.github/workflows/checks.yml', '.devcontainer/**']
+  pull_request:
+    paths: ['index.html', '.github/tests/**', '.github/workflows/checks.yml', '.devcontainer/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check the preview server and run offline fixtures
+        run: |
+          node --check .devcontainer/preview.cjs
+          node --test .github/tests/settlement.test.cjs

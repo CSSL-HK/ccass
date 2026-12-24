@@ -1,0 +1,15 @@
+{
+  "name": "CCASS",
+  "image": "mcr.microsoft.com/devcontainers/universal:2",
+  "forwardPorts": [
+    3000
+  ],
+  "portsAttributes": {
+    "3000": {
+      "label": "CCASS preview",
+      "onAutoForward": "openPreview"
+    }
+  },
+  "postCreateCommand": "node --test .github/tests/settlement.test.cjs",
+  "postStartCommand": "nohup node .devcontainer/preview.cjs >/tmp/ccass-preview.log 2>&1 </dev/null &"
+}
