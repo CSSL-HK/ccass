@@ -1,6 +1,7 @@
 """Build original weekly short-interest indicators, without copying source reports."""
 import concurrent.futures
 import csv
+import hashlib
 import datetime as dt
 import io
 import json
@@ -17,17 +18,20 @@ URL = 'https://www.sfc.hk/en/Regulatory-functions/Market/Short-position-reportin
 HISTORY = 52
 HEADERS = {'User-Agent': 'Mozilla/5.0 (compatible; CCASS public data analysis; +https://cssl-hk.github.io/ccass/)', 'Accept': '*/*'}
 
-def read(url):
+def read_bytes(url):
     for attempt in range(3):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers=HEADERS),timeout=25) as r:
                 if urllib.parse.urlsplit(r.url).hostname != 'www.sfc.hk':
                     raise ValueError('Unexpected source host')
-                return r.read(2500000).decode('utf-8-sig')
+                return r.read(2500000)
         except Exception:
             if attempt == 2:
                 raise
             time.sleep(2 + attempt * 3)
+
+def read(url):
+    return read_bytes(url).decode('utf-8-sig')
 
 def calendar():
     links = {}
@@ -45,7 +49,9 @@ def calendar():
 def one(item):
     day,url=item
     data={}
-    rows=csv.reader(io.StringIO(read(url)))
+    content=read_bytes(url)
+    signature=hashlib.sha256(content).hexdigest()
+    rows=csv.reader(io.StringIO(content.decode('utf-8-sig')))
     header=next(rows)
     if len(header)<5 or 'stock code' not in header[1].lower() or 'short' not in header[3].lower():
         raise ValueError('Unexpected SFC columns for '+day)
@@ -65,7 +71,7 @@ def one(item):
         data[code]=(qty,amount)
     if len(data)<500:
         raise ValueError('Incomplete report '+day)
-    return day,data
+    return day,(data,signature)
 
 def metrics(data,prior):
     # Output is an analytical view. Size buckets, weekly growth and cross-sectional ranks only.
@@ -89,18 +95,23 @@ def main():
         raise ValueError('Source went backwards')
     previous={w[0]:w for w in old.get('weeks',[])}
     versions=old.get('versions',{})
-    todo=[i for i,d in enumerate(dates[:-1]) if i<2 or d not in previous or versions.get(d)!=reports[d].split('?rev=')[-1] or versions.get(dates[i+1])!=reports[dates[i+1]].split('?rev=')[-1]]
+    # Publish only per-report checksums alongside the existing analytics.
+    # Each viewer can verify the report bytes without publishing a CSV archive.
+    hashes=dict(old.get('sha256',{}))
+    todo=[i for i,d in enumerate(dates[:-1]) if i<2 or d not in hashes or d not in previous or versions.get(d)!=reports[d].split('?rev=')[-1] or versions.get(dates[i+1])!=reports[dates[i+1]].split('?rev=')[-1]]
     fetch={dates[j]:reports[dates[j]] for i in todo for j in (i,i+1)}
     print(len(fetch),'reports to check through',dates[0],flush=True)
     with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
         fresh=dict(pool.map(one,fetch.items()))
+    for day,(_,digest) in fresh.items():
+        hashes[day]=digest
     weeks=[]
     for i,d in enumerate(dates[:-1]):
         if i not in todo:
             weeks.append(previous[d])
         else:
-            weeks.append([d,metrics(fresh[d],fresh[dates[i+1]])])
-    payload={'version':1,'weeks':weeks,'versions':{d:u.split('?rev=')[-1] for d,u in reports.items()}}
+            weeks.append([d,metrics(fresh[d][0],fresh[dates[i+1]][0])])
+    payload={'version':1,'weeks':weeks,'sha256':{d:hashes[d] for d in dates[:-1]},'versions':{d:u.split('?rev=')[-1] for d,u in reports.items()}}
     result=json.dumps(payload,separators=(',',':'),allow_nan=False)
     print('verified weeks',len(weeks),'latest',weeks[0][0],len(weeks[0][1]),'size',len(result),flush=True)
     if payload!=old:

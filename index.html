@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'self' https://webbsite-api.linuxgrp.com https://mantledb.sh https://web.ifzq.gtimg.cn; frame-src 'self'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'self' https://webbsite-api.linuxgrp.com https://mantledb.sh https://web.ifzq.gtimg.cn https://proxy.cors.dev; frame-src 'self'; form-action 'none'; base-uri 'none'">
 <meta name="description" content="查询港股 CCASS 持股、券商席位历史、价格成交量和净空仓，支持公开关注列表和 CSV 下载。">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#10263e">
@@ -605,6 +605,48 @@ tr.expandable td:first-child b{color:#2058b0}
  #dateSummary .dateFoot{margin-top:6px}
 }
 
+
+.priceRead .avgTag,.priceRead .avgTag b,.vwapCell{color:#344daf;font-weight:650}
+.avgTag:before{content:'';display:inline-block;width:15px;height:2px;background:#3955cd;vertical-align:middle;margin-right:5px;border-radius:1px}
+.priceTable td,.priceTable th,.weeklyTable td,.weeklyTable th{padding-inline:12px}
+.priceTable th:nth-child(2){color:#344daf}
+.shortMetrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:0;overflow:hidden}
+.shortMetrics .metric{padding:17px 20px}
+.shortMetrics .metric:nth-child(3n+1){border-left:0}
+.shortMetrics .metric:nth-child(n+4){border-top:1px solid var(--line)}
+.shortMetrics .metric strong{font-size:clamp(19px,2.05vw,26px);font-variant-numeric:tabular-nums;line-height:1.3}
+.shortMetrics .metric small{font-size:13px}
+.weeklyTable .datePick{color:#2659b3;text-decoration:underline;text-underline-offset:3px;font-size:14px}
+.weeklyTable tr.isSelected td{background:#ebf3ff}
+.weeklyTable td:nth-child(2){font-weight:650}
+.weeklyTable th:nth-child(6),.weeklyTable td:nth-child(6){border-right:1px solid #e5ebf2}
+.weeklyTable th:nth-child(7),.weeklyTable td:nth-child(7){padding-left:16px}
+.reportProgress{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding:8px 11px;border-radius:8px;background:#ebf6f3;color:#146657;font-size:13px}
+.reportProgress.partial{background:#fff5dd;color:#885817}
+.growthPlot button.estimate span{background:repeating-linear-gradient(135deg,#92b3e5 0px,#92b3e5 4px,#c7dbf7 4px,#c7dbf7 8px)}
+.growthPlot button.estimate[aria-pressed=true] span{background:repeating-linear-gradient(135deg,#346aca 0px,#346aca 4px,#81a7ec 4px,#81a7ec 8px)}
+.shortMethod{padding:12px 21px;line-height:1.65;font-size:13px;color:var(--sub)}
+.shortCredit{line-height:1.7;margin:13px 3px}
+.weeklyTable th,.priceTable th{white-space:nowrap}
+@media(max-width:980px){
+ .shortMetrics .metric{padding:15px}
+ .shortMetrics .metric:nth-child(3){border-left:1px solid var(--line);border-top:0}
+ .shortMetrics .metric:nth-child(4){border-left:0}
+ .shortMetrics .metric small{font-size:12px}
+ .altTable .priceTable td:first-child,.altTable .priceTable th:first-child,.altTable .weeklyTable td:first-child,.altTable .weeklyTable th:first-child{width:104px;min-width:104px;max-width:112px;padding:12px 9px}
+}
+@media(max-width:650px){
+ .shortMetrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .shortMetrics .metric{padding:12px 10px}
+ .shortMetrics .metric:nth-child(odd){border-left:0}
+ .shortMetrics .metric:nth-child(even){border-left:1px solid var(--line)}
+ .shortMetrics .metric:nth-child(n+3){border-top:1px solid var(--line)}
+ .shortMetrics .metric strong{font-size:clamp(15px,4.6vw,21px);word-break:normal;letter-spacing:-.45px}
+ .shortMetrics .metric .cap{min-height:0!important;font-size:12px}
+ .reportProgress,.shortMethod{padding:9px 10px;font-size:12px}
+ .altTable .weeklyTable td,.altTable .weeklyTable th,.altTable .priceTable td,.altTable .priceTable th{font-size:13px;padding-inline:9px}
+ .weeklyTable .datePick{font-size:13px}
+}
 </style>
 </head>
 <body>
@@ -728,7 +770,7 @@ tr.expandable td:first-child b{color:#2058b0}
  <p>总持股包含未披露姓名的投资者，其合计单列，不计入排名和变动参与者数。港股通为 A00003（沪）及 A00004（深）之和。占比以当期来源的 CCASS 内外股数之和为分母。股份拆合、发行及代码变更可能影响比较。</p>
  <h3>分享与数据</h3>
  <p>关注列表公开共用，任何访客都能查看、添加和移除股票。仅在 MantleDB 存放股票代码、公开简称及添加时间。请勿用于保密研究或记录私人持仓。</p>
- <p>腾讯财经提供不复权日线，价格和成交量仅供网页查看。点击持股或变动表中的参与者可展开并下载每日记录。累计沽空显示证监会周报衍生区间、按股数计算的周变化和空仓市值排名。未列示不等于零。原表精确值可在本机导入查看。</p>
+ <p>腾讯财经提供不复权日线，价格和成交量仅供网页查看。点击持股或变动表中的参与者可展开并下载每日记录。每日 VWAP 以成交额除以成交股数。累计沽空页通过 cors.dev 在浏览器读取证监会周报，核对文件后计算精确股数和市值。未列示不等于零。无法核对时仅显示区间，也可自行导入原表。</p>
  <p>点击右上角的「分享」可发送查询首页或带股票代码和日期的链接。收件人打开后会重新查询。链接不会带上本地输入的持仓明细。导出 CSV 仅包含当前筛选的明细。</p>
  <p>在线查询通过 HTTPS 直接向第三方 Linux Group 请求代码及指定日期的记录，无需本地服务。数据经该站整理，覆盖及更新时间取决于来源。页面只做内部核对，重要数据请查阅 <a href="https://www3.hkexnews.hk/sdw/search/searchsdw_c.aspx" rel="noopener noreferrer" target="_blank">港交所披露易</a>。请遵守各来源的使用条件。</p>
  <button class="btn" id="manualHelp">用自有持仓表在本地对比</button>
@@ -764,7 +806,7 @@ tr.expandable td:first-child b{color:#2058b0}
 const $=id=>document.getElementById(id), all=s=>Array.from(document.querySelectorAll(s));
 // Bind the page's own labels once. Incoming participant data is rendered separately.
 const english={
- "查询视图":"Market views","CCASS 持股":"Holdings","持股变动":"Changes","价格与成交量":"Price & volume","累计沽空":"Short positions","我的关注列表":"My watchlist","公开共用":"Public · shared","刷新":"Refresh","管理":"Manage","从公开列表移除":"Remove from the shared list","取消":"Cancel","确认移除":"Remove for everyone","关注列表公开共用，任何访客都能查看、添加和移除股票。仅在 MantleDB 存放股票代码、公开简称及添加时间。请勿用于保密研究或记录私人持仓。":"The watchlist is public. Anyone can view, add or remove stocks. MantleDB stores only stock codes, public names and addition times. Do not use it for private holdings or confidential research.","腾讯财经提供不复权日线，价格和成交量仅供网页查看。点击持股或变动表中的参与者可展开并下载每日记录。累计沽空显示证监会周报衍生区间、按股数计算的周变化和空仓市值排名。未列示不等于零。原表精确值可在本机导入查看。":"Tencent Finance supplies unadjusted daily bars for this page. Select any participant in Holdings or Changes to view and export daily holdings. The short view shows size ranges, weekly changes in shares and value ranks derived from SFC reports. Missing entries are not zeros. Load official CSVs locally for exact figures.",
+ "查询视图":"Market views","CCASS 持股":"Holdings","持股变动":"Changes","价格与成交量":"Price & volume","累计沽空":"Short positions","我的关注列表":"My watchlist","公开共用":"Public · shared","刷新":"Refresh","管理":"Manage","从公开列表移除":"Remove from the shared list","取消":"Cancel","确认移除":"Remove for everyone","关注列表公开共用，任何访客都能查看、添加和移除股票。仅在 MantleDB 存放股票代码、公开简称及添加时间。请勿用于保密研究或记录私人持仓。":"The watchlist is public. Anyone can view, add or remove stocks. MantleDB stores only stock codes, public names and addition times. Do not use it for private holdings or confidential research.","腾讯财经提供不复权日线，价格和成交量仅供网页查看。点击持股或变动表中的参与者可展开并下载每日记录。每日 VWAP 以成交额除以成交股数。累计沽空页通过 cors.dev 在浏览器读取证监会周报，核对文件后计算精确股数和市值。未列示不等于零。无法核对时仅显示区间，也可自行导入原表。":"Tencent Finance supplies unadjusted daily bars for this page. Select any participant in Holdings or Changes to view and export daily holdings. Daily VWAP divides turnover by volume. The short view verifies weekly SFC reports loaded in your browser via cors.dev. Missing entries are not zeros. Unverified reports show ranges only. You can also import official files locally.",
  "CCASS · 港股持股变动": "CCASS · HK Shareholding Changes",
  "港股持股变动": "HK Shareholding Changes",
  "使用说明": "Help",
@@ -1174,7 +1216,7 @@ function datePanel(a,b,co,manual=false){
  line(L('推算交易日','Trading date (est.)')+' · T−2',pairs,'tradeKey');
  block.append(grid);
  const multi=pairs.some(list=>list.length>1),missing=pairs.some(list=>!list.length);
- let note=L('按港股 T+2 交收倒推，转仓等变动未必有对应成交。','HK T+2 estimate. Transfers may not reflect trades.');
+ let note=L('T+2 倒推已跳过周末、香港假期和其他非交收日。转仓未必对应成交。','T+2 estimates skip weekends, Hong Kong holidays and other non-settlement days. Transfers may not reflect trades.');
  if(multi)note=L('多个交易日同日交收，持股变动无法按成交日拆分。','Multiple trading dates share a settlement. The change cannot be split by trade date.');
  if(missing)note=L('— 表示非交收日、上市前或日历未覆盖，无法推算。','— means no matching settlement, a pre-listing date or no calendar coverage.');
  block.append(make('div','dateFoot',note));
@@ -1253,6 +1295,7 @@ function applyParams(q){
  $('start').value=q.start||shift(q.date,-7);markInput()
 }
 function stop(){
+ stopWeeks();
  if(live)live.abort();live=null;$('status').hidden=true;$('go').removeAttribute('aria-busy');labelButton()
 }
 function phase(title,msg,loading=true){
@@ -1827,6 +1870,8 @@ function parsePriceRows(text,code){
  ensure(lines.length>1&&lines.length<=10001,L('需要表头与 1 至 10,000 行日线。','Include a header and 1 to 10,000 rows.'));
  const header=parseLine(lines.shift()).map(s=>s.replace(/[\s_]+/g,'').toLowerCase());
  const cols=[/^(date|日期|交易日期|交易日)$/, /^(open|开盘价?|開盤價?)$/, /^(high|最高价?|最高價)$/, /^(low|最低价?|最低價)$/, /^(close|收盘价?|收盤價?)$/, /^(volume|vol|成交量|成交股数|成交股數)$/].map(re=>header.findIndex(s=>re.test(s)));
+ const amountCol=header.findIndex(x=>/^(turnover|amount|value|turnoverhk\$|成交金額|成交额|成交額|成交金额)$/.test(x));
+ const vwapCol=header.findIndex(x=>/^(vwap|日均价|成交均价|成交均價)$/.test(x));
  const ticker=header.findIndex(x=>/^(ticker|code|stockcode|股票代码|股份代號|证券代码)$/.test(x));
  ensure(cols.every(x=>x>=0),L('需要日期、开盘、最高、最低、收盘、成交量六列。','Required fields: Date, Open, High, Low, Close, Volume.'));
  const data=[];
@@ -1836,7 +1881,9 @@ function parsePriceRows(text,code){
   ensure(values.every(Boolean),L('存在缺失数值。','Missing a required value.'));
   const date=values[0].replaceAll('/','-').replace(/^(\d{4})(\d{2})(\d{2})$/,'$1-$2-$3');
   const [o,h,l,c,v]=values.slice(1).map(x=>Number(x.replaceAll(',','')));
-  data.push({date,o,h,l,c,v})
+  const readCol=i=>i<0||!fields[i]?null:Number(fields[i].replaceAll(',',''));
+  const amount=readCol(amountCol),direct=readCol(vwapCol);
+  data.push(withVwap({date,o,h,l,c,v},amount,direct))
  }
  return checkedBars(data)
 }
@@ -1879,6 +1926,19 @@ function chartBars(box,readout,bars,unit){
    shape('rect',{x:x-barWidth/2,y:Math.min(y,z),width:barWidth,height:Math.max(1,Math.abs(z-y)),fill:ink});
    shape('rect',{x:x-barWidth/2,y:base-vol,width:barWidth,height:vol,fill:ink,opacity:.66})
   });
+  let vwapTrace='';
+  let previous=false;
+  for(let i=0;i<bars.length;i++){
+   const price=bars[i].vwap;
+   if(price==null){previous=false;continue}
+   vwapTrace+=(previous?'L':'M')+X(i)+' '+Y(price)+' ';
+   previous=true;
+   if(count<=90||i===0||bars[i-1].vwap==null||bars[i+1]?.vwap==null){
+    shape('circle',{cx:X(i),cy:Y(price),r:count<=36?2.1:1.35,fill:'#3955cd'})
+   }
+  }
+  if(vwapTrace)shape('path',{d:vwapTrace,stroke:'#3955cd','stroke-width':1.6,'stroke-linejoin':'round',fill:'none'});
+  const vwapMark=shape('circle',{r:4,stroke:'#fff','stroke-width':1.7,fill:'#3955cd'});
   const labels=Math.min(width<480?3:6,bars.length);
   for(let j=0;j<labels;j++){
    const i=Math.round((count-1)*j/Math.max(1,labels-1));
@@ -1895,6 +1955,9 @@ function chartBars(box,readout,bars,unit){
    for(const [label,val] of [[L('开','O'),v.o],[L('高','H'),v.h],[L('低','L'),v.l],[L('收','C'),v.c],[L('量','Vol'),null]]){
     const cell=make('span','',label+' ');cell.append(make('b',val===null?'':color(v.c-v.o),val===null?compactNum(v.v):priceFmt(val)));readout.append(cell)
    }
+   vwapMark.setAttribute('visibility',v.vwap==null?'hidden':'visible');
+   if(v.vwap!=null){vwapMark.setAttribute('cx',X(index));vwapMark.setAttribute('cy',Y(v.vwap))}
+   const avgCell=make('span','avgTag','VWAP ');avgCell.append(make('b','',vwapText(v.vwap)));readout.append(avgCell);
   }
   const point=e=>focus(Math.floor((e.clientX-box.getBoundingClientRect().left-left)/span));
   box.onpointermove=point;box.onpointerdown=point;
@@ -1917,24 +1980,27 @@ function displayPrices(m,data,currency,unit,source){
  if(bars.length){
   const b=bars[bars.length-1],a=bars[0],prev=allData[allData.length-2],delta=prev?b.c/prev.c-1:null;
   const total=bars.reduce((s,x)=>s+x.v,0);
+  const vwapCount=bars.filter(v=>v.vwap!=null).length;
   const info=make('div','card stats altGrid');
   info.append(metric(L('收盘价','Close')+' · '+currency,priceFmt(b.c),b.date),
    metric(L('单日涨跌幅','Daily return'),growth(delta==null?null:delta*100),prev?L('前收 ','Prev. ')+priceFmt(prev.c):'—',color(delta)),
-   metric(L('当日成交量','Volume'),compactNum(b.v),unit),
-   metric(L('区间日均成交量','Avg. volume'),compactNum(total/bars.length),bars.length+L(' 个交易日',' sessions')));
+   metric(L('当日 VWAP','Daily VWAP'),vwapText(b.vwap),b.date+' · '+currency,'vwapCell'),
+   metric(L('当日成交量','Volume'),compactNum(b.v)+' '+unit,L('日均 ','Avg. ')+compactNum(total/bars.length)+' '+unit));
+  if(vwapCount<bars.length)box.append(make('p','priceHint',L('有 '+(bars.length-vwapCount)+' 日缺少有效成交额、成交量或均价未通过核对，VWAP 留空。',(bars.length-vwapCount)+' session(s) lack valid turnover or volume, or failed validation. VWAP is blank.')));
   root.prepend(info);
   if(m.query.date!==b.date)box.append(make('div','note',L('所选日期 '+m.query.date+' 暂无记录，最后一根日线为 '+b.date+'。','No bar for '+m.query.date+'. The latest shown is '+b.date+'.')));
   const readout=make('div','priceRead'),chart=make('div','chartBox');
   chart.tabIndex=0;chart.setAttribute('aria-label',L('日线与成交量。触摸图表或按左右键切换交易日。','Daily candles and volume. Touch or use the arrow keys to select a session.'));
   box.append(readout,chart,make('div','priceHint',a.date+' — '+b.date+' · '+L('触摸或悬停查看每日行情','Touch or hover for daily values')));
   chartBars(chart,readout,bars,unit);
+  box.append(make('p','priceHint',L('蓝线为每日 VWAP，按当日成交额 ÷ 当日成交股数计算。成交额有取整，均价可能存在尾差。','The blue line shows daily VWAP (turnover divided by shares traded). Rounded turnover can cause small differences.')));
   const table=make('section','card tablecard altTable');
-  const names=L(['交易日','预计交收日 (T+2)','开盘','最高','最低','收盘','涨跌幅','成交量'],['Trading date','Due settlement (T+2)','Open','High','Low','Close','Change','Volume']);
-  const [scroll,tbody]=gridTable(names.map((n,i)=>i===7?n+' ('+unit+')':n),'priceTable');
+  const names=L(['交易日','VWAP','收盘','涨跌幅','成交量','开盘','最高','最低','预计交收日 (T+2)'],['Trading date','VWAP','Close','Change','Volume','Open','High','Low','Due settlement (T+2)']);
+  const [scroll,tbody]=gridTable(names.map((n,i)=>i===4?n+' ('+unit+')':n),'priceTable');
   const head=make('div','topline between');head.append(make('h3','',L('日线明细','Daily history')),make('span','little',currency+' · '+bars.length+L(' 天',' days')));
   for(let k=bars.length-1;k>=0;k--){
    const v=bars[k],row=make('tr'),p=allData[allData.length-bars.length+k-1],change=p?100*(v.c/p.c-1):null;
-   row.append(make('td','',v.date),make('td','',settlementForTrade(v.date)||'—'),...[v.o,v.h,v.l,v.c].map(x=>make('td','',priceFmt(x))),make('td',color(change),growth(change)),make('td','',v.v.toLocaleString('en-US')));
+   row.append(make('td','',v.date),make('td','vwapCell',vwapText(v.vwap)),make('td','',priceFmt(v.c)),make('td',color(change),growth(change)),make('td','',v.v.toLocaleString('en-US')),...[v.o,v.h,v.l].map(x=>make('td','',priceFmt(x))),make('td','',settlementForTrade(v.date)||'—'));
    tbody.append(row)
   }
   table.append(head,scroll);root.append(table)
@@ -1946,7 +2012,7 @@ function displayPrices(m,data,currency,unit,source){
  links.append(outlink(L('Webb-site 价量表','Webb-site price table'),sourceURL(m.co.id,'price')));
  box.append(links);
  const label=make('details');label.className='priceHint';label.open=!bars.length;
- label.append(make('summary','',L('导入本地价量 CSV','Import a price and volume CSV')),make('p','',L('导入当前股票的日线。表头为 Date,Open,High,Low,Close,Volume，日期用 YYYY-MM-DD。股数和复权口径以文件为准。仅在本页使用。','Load daily bars for this stock. Use Date,Open,High,Low,Close,Volume and YYYY-MM-DD dates. Units and adjustments follow the file. Files stay on this page.')));
+ label.append(make('summary','',L('导入本地价量 CSV','Import a price and volume CSV')),make('p','',L('导入当前股票的日线。表头为 Date,Open,High,Low,Close,Volume，日期用 YYYY-MM-DD。可另加 Turnover（原币金额，成交量以股计）或 VWAP 列。股数和复权口径以文件为准。仅在本页使用。','Load daily bars for this stock. Use Date,Open,High,Low,Close,Volume and YYYY-MM-DD dates. Optional fields are Turnover (currency units, with volume in shares) or VWAP. Units and adjustments follow the file. Files stay on this page.')));
  const local=make('div','fileRow'),f=make('input');f.type='file';f.accept='.csv,text/csv';
  const err=make('p','down');local.append(f);
  const c=m.co.code;
@@ -1968,29 +2034,66 @@ function priceStart(end,months){
  const last=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,0)).getUTCDate();
  d.setUTCDate(Math.min(dd,last));return iso(d)
 }
+// HK daily bars are unadjusted. The supplementary Tencent HK feed also
+// carries turnover in 10,000 currency units. Never take its adjusted prices.
+// Join only on a matching date, stock code and volume, never by array offset.
+function findTurnovers(rows){
+ const out=new Map();
+ for(const row of rows||[]){
+  if(!Array.isArray(row)||!validDate(row[0]))continue;
+  const [date,,,,,qty,,,total]=row;
+  if(out.has(date)){out.set(date,null);continue}
+  const v=Number(qty),amount=Number(total)*10000;
+  if(v>0&&Number.isFinite(v)&&amount>0&&Number.isFinite(amount))out.set(date,{v,amount})
+ }
+ return out
+}
+function withVwap(bar,amount,direct=null){
+ const avg=bar.v>0&&amount>0?amount/bar.v:bar.v>0?direct:null;
+ // An invalid join or zero turnover must not turn into an invented average.
+ const tolerance=Math.max(1e-8,bar.h*1e-9);
+ const valid=Number.isFinite(avg)&&avg>0&&avg>=bar.l-tolerance&&avg<=bar.h+tolerance;
+ return {...bar,turnover:valid&&amount>0?amount:null,vwap:valid?avg:null}
+}
+function vwapText(v){
+ if(v==null)return '—';
+ return v.toLocaleString('en-US',{minimumFractionDigits:3,maximumFractionDigits:4})
+}
 async function loadTencent(co,q,signal){
- const key='hk'+co.code;
- const start=shift(priceStart(q.date,parseInt(priceSpan)),-20);
- const params=key+',day,'+start+','+q.date+',1500,';
+ const key='hk'+co.code,start=shift(priceStart(q.date,parseInt(priceSpan)),-20);
+ const size=Math.min(1500,Math.ceil((day(q.date)-day(start))/86400000)+15);
+ const params=key+',day,'+start+','+q.date+','+size+',';
  const ctrl=new AbortController(),abort=()=>ctrl.abort(),timeout=setTimeout(abort,20000);
+ if(signal.aborted)abort();
  signal.addEventListener('abort',abort,{once:true});
- try{
-  const resp=await fetch('https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param='+params,{signal:ctrl.signal,credentials:'omit',referrerPolicy:'no-referrer'});
+ async function feed(name,suffix,field){
+  const url='https://web.ifzq.gtimg.cn/appstock/app/'+name+'/get?param='+params+suffix;
+  const resp=await fetch(url,{signal:ctrl.signal,credentials:'omit',referrerPolicy:'no-referrer'});
   if(!resp.ok)throw new Error('Price service unavailable');
-  const payload=await resp.json(),feed=payload?.data?.[key];
-  if(payload.code!==0||!Array.isArray(feed?.day))throw new Error('Missing unadjusted series');
-  const id=feed.qt?.[key]?.[2];
+  const payload=await resp.json(),source=payload?.data?.[key];
+  // Some counters without adjustment events use "day" even on the HK endpoint.
+  const series=field==='qfqday'&&!source?.qfqday?.length?source?.day:source?.[field];
+  if(payload.code!==0||!Array.isArray(series))throw new Error('Series unavailable');
+  const id=source.qt?.[key]?.[2];
   if(id!=null&&codeOf(id)!==q.code)throw new Error('Mismatched stock');
+  return series
+ }
+ try{
+  const [daily,additional]=await Promise.all([
+   feed('fqkline','','day'),feed('hkfqkline','qfq','qfqday').then(findTurnovers).catch(()=>new Map())
+  ]);
   const items=[];
-  for(const v of feed.day){
+  for(const v of daily){
    const [date,o,c,h,l,volume]=v;
    if(date>q.date||date<start||co.first&&date<co.first)continue;
    if([o,c,h,l,volume].some(x=>x==null||x===''))throw new Error('Incomplete bar');
    if(+volume===0&&Math.min(+l,+o,+h,+c)===0)continue;
-   items.push({date,o:Number(o),h:Number(h),l:Number(l),c:Number(c),v:Number(volume)})
+   const bar={date,o:Number(o),h:Number(h),l:Number(l),c:Number(c),v:Number(volume)};
+   const join=additional.get(date);
+   items.push(withVwap(bar,join&&join.v===bar.v?join.amount:null))
   }
   return checkedBars(items)
- }finally{signal.removeEventListener('abort',abort);clearTimeout(timeout)}
+ }finally{clearTimeout(timeout);signal.removeEventListener('abort',abort);ctrl.abort()}
 }
 function showPrice(m){
  const input=importedPrices.get(m.co.code);
@@ -2335,34 +2438,78 @@ function sizeLabel(row){
  if(step===0)return '0';
  return low===1?'<1,000':compactNum(low)+' – <'+compactNum(low+step)
 }
-function positionLabel(row){
- if(!row.issued||(!row.band&&row.exact==null))return '—';
- if(row.exact!=null)return pct(100*row.exact/row.issued);
- const [low,step]=row.band;
- if(!step)return '0%';
- const a=Math.floor(100000*low/row.issued)/1000,b=Math.ceil(100000*(low===1?step:low+step)/row.issued)/1000;
- return (a?a.toFixed(3)+' – ':'')+'<'+b.toFixed(3)+'%'
+// The shared site has derived indicators and digests only. The visitor's browser
+// reads the public SFC week requested and verifies it before using any figures.
+// No query code, watchlist, cookies or local content goes to the CORS service.
+const weekMemory=new Map();
+let activeWeeks=null;
+function stopWeeks(){activeWeeks?.abort();activeWeeks=null}
+async function checkedWeek(buffer,expectedDay,hash){
+ if(!/^[0-9a-f]{64}$/.test(hash||'')||buffer.byteLength>1000000)throw new Error('Invalid report metadata');
+ const bytes=await crypto.subtle.digest('SHA-256',buffer);
+ const digest=Array.from(new Uint8Array(bytes),v=>v.toString(16).padStart(2,'0')).join('');
+ if(digest!==hash)throw new Error('Report version mismatch');
+ const [date,rows]=parseWeek(new TextDecoder('utf-8',{fatal:true}).decode(buffer));
+ if(date!==expectedDay||rows.size<500)throw new Error('Wrong report');
+ return rows
+}
+async function requestWeek(x,signal){
+ if(!x.digest||signal.aborted||!validDate(x.date))throw new Error('No verified report');
+ if(weekMemory.has(x.digest))return weekMemory.get(x.digest);
+ const ctrl=new AbortController(),abort=()=>ctrl.abort(),timer=setTimeout(abort,18500);
+ signal.addEventListener('abort',abort,{once:true});
+ try{
+  const url='https://proxy.cors.dev/'+sfcFile(x.date,x.rev);
+  const response=await fetch(url,{credentials:'omit',referrerPolicy:'no-referrer',signal:ctrl.signal,redirect:'error'});
+  if(!response.ok||Number(response.headers.get('content-length'))>1000000)throw new Error('Report unavailable');
+  const result=await checkedWeek(await response.arrayBuffer(),x.date,x.digest);
+  if(!signal.aborted)weekMemory.set(x.digest,result);
+  return result
+ }finally{clearTimeout(timer);signal.removeEventListener('abort',abort)}
+}
+function positionData(x,record,origin){
+ if(!record)return;
+ x.exact=record.qty;x.amount=record.amount;x.source=origin;
+ // This is the implied reporting price in HK dollars. A zero position or
+ // an unavailable market value is not evidence of a zero closing price.
+ x.price=x.exact>0&&x.amount>0?x.amount/x.exact:null;
 }
 function weeklyRows(m){
- const rows=new Map();
- const {code}=m.co;
+ const rows=new Map(),{code,first}=m.co;
  for(const [date,byCode] of m.weekly?.weeks||[]){
-  if(date>m.query.date)continue;
-  const band=byCode[code]||null;
-  rows.set(date,{date,band,pct:band?.[2]??null,rank:band?.[3]??null,issued:m.capital?.get(date),rev:m.weekly.versions?.[date]})
+  if(date>m.query.date||first&&date<first)continue;
+  const band=byCode[code]||null,digest=m.weekly.sha256?.[date];
+  const row={date,band,digest,pct:band?.[2]??null,rank:band?.[3]??null,issued:m.capital?.get(date),rev:m.weekly.versions?.[date]};
+  positionData(row,weekMemory.get(digest)?.get(code),'sfc');
+  rows.set(date,row)
  }
  for(const [date,info] of filesByDate){
-  if(date>m.query.date)continue;
-  const row=rows.get(date)||{date,issued:m.capital?.get(date)},x=info.get(code);
-  if(x)Object.assign(row,{exact:x.qty,amount:x.amount,imported:true});
+  if(date>m.query.date||first&&date<first)continue;
+  const row=rows.get(date)||{date,issued:m.capital?.get(date)},record=info.get(code);
+  if(record){
+   positionData(row,record,'local');row.imported=true;row.pct=null;row.rank=null
+  }
   if(!rows.has(date))rows.set(date,row)
  }
  const series=[...rows.values()].sort((a,b)=>b.date.localeCompare(a.date));
- series.forEach((x,i)=>{
-  const prior=series[i+1];
-  if(x.exact!=null&&prior?.exact>0&&day(x.date)-day(prior.date)<=10*86400000)x.pct=100*(x.exact/prior.exact-1)
- });
+ updateGrowth(series);
  return series
+}
+function updateGrowth(series){
+ series.forEach((x,i)=>{
+  const before=series[i+1];
+  if(x.exact!=null&&before?.exact>0&&day(x.date)-day(before.date)<=10*86400000)x.pct=100*(x.exact/before.exact-1)
+ })
+}
+const fmtWeekly=(value,decimals)=>value!=null&&Number.isFinite(value)?value.toLocaleString('en-US',{minimumFractionDigits:decimals,maximumFractionDigits:decimals}):'—';
+function shortStake(x){
+ if(!x.issued||x.exact==null)return '—';
+ const v=100*x.exact/x.issued;
+ return v>0&&v<.0005?'<0.001':fmtWeekly(v,3)
+}
+function shortCells(x){
+ const stake=shortStake(x);
+ return [x.date,x.exact==null?(x.band?x.failed?'—':'…':L('未列示','Not listed')):num(x.exact),x.issued?num(x.issued):'—',stake,fmtWeekly(x.price,3),fmtWeekly(x.amount==null?null:x.amount/1e6,2)]
 }
 function parseWeek(text){
  const lines=text.replace(/^\uFEFF/,'').trim().split(/\r?\n/);
@@ -2386,7 +2533,7 @@ function showShorts(m){
  const code=m.co.code,has=r=>!!r&&(r.exact!=null||!!r.band);
  const latest=shown[0],current=shown.find(x=>x.date===selectedShort)||latest;
  const [card,head]=panel(L('可申报净空仓','Reportable net short positions')),range=make('div','periods');
- for(const n of [13,26,52])range.append(choice(n+L(' 周','W'),()=>{shortSpan=n;selectedShort='';renderMarket()},shortSpan===n));
+ for(const n of [13,26,52])range.append(choice(n+L(' 周','W'),()=>{shortSpan=n;selectedShort='';renderMarket();try{history.replaceState(null,'',linkFor(m.query))}catch{}},shortSpan===n));
  head.append(range);card.append(make('p','',L('按香港证监会周报的持仓日列示。周变化根据两期持仓计算，不能将每日沽空成交量累加为持仓。','Weekly positions by SFC report date. Weekly changes compare positions, not accumulated daily short sales.')));
  const sources=make('div','external');sources.append(outlink(L('证监会周报','SFC reports'),sfcUrl),outlink(L('Webb-site 个股历史','Webb-site history'),sourceURL(m.co.id,'short')));
  if(latest)sources.append(outlink(latest.date+' CSV',sfcFile(latest.date,latest.rev)));
@@ -2404,7 +2551,7 @@ function showShorts(m){
  const local=make('details');local.id='shortLocal';
  const file=make('input');file.id='weeklyFiles';file.type='file';file.multiple=true;file.accept='.csv,text/csv,text/plain';
  const instructions=make('p','',L('选择从证监会下载的英文 CSV，可多选。明细只在此页面读取，刷新后清除，不写入关注列表。','Select one or more English CSV reports from the SFC. Files stay on this page until reload and never enter the watchlist.'));
- local.append(make('summary','',L('读取原始 CSV，查看精确股数和港元市值','Load official CSVs for exact shares and HKD value')),instructions,file);
+ local.append(make('summary','',L('手动导入证监会 CSV（可选）','Import SFC CSVs manually (optional)')),instructions,file);
  const localMsg=make('p');local.append(localMsg);
  if(filesByDate.size){
   const drop=choice(L('清除本地周报','Clear imported reports'),()=>{filesByDate.clear();renderMarket()});drop.className='link';local.append(drop)
@@ -2424,50 +2571,120 @@ function showShorts(m){
   }catch(e){localMsg.textContent=e.message;localMsg.className='down'}
  };
  card.append(local);
- if(current&&shown.some(has)){
-  const data=shown.filter(has);
-  const text=make('div','',null);text.id='barInfo';text.setAttribute('aria-live','polite');
-  const plot=make('div','growthPlot');
-  const midpoint=x=>x.exact??(x.band?(x.band[0]===1?x.band[1]/2:x.band[0]+x.band[1]/2):0);
-  const max=Math.max(...data.map(midpoint),1);
-  const buttons=[];
-  const stats=make('div','card stats altGrid');
-  const select=(x)=>{
-   selectedShort=x.date;
-   const size=sizeLabel(x);
-   text.textContent=x.date+'  ·  '+(has(x)?size+L(' 股',' shares')+'  ·  '+L('周变化 ','WoW ')+growth(x.pct):L('未列示','Not listed'));
-   stats.replaceChildren(metric(L('报告日','Report date'),x.date,x.exact!=null?L('本地原表','Local file'):L('证监会周报分析','SFC weekly analysis')),
-    metric(x.exact!=null?L('净空仓股数','Net short shares'):L('空仓股数区间','Short shares · range'),size,L('占股本 ','Stake ')+positionLabel(x)),
-    metric(L('空仓股数周变化','Weekly change'),growth(x.pct),L('与前一报告期对比','vs. prior report'),color(x.pct)),
-    x.amount!=null?metric(L('空仓市值','Position value'),compactNum(x.amount),'HKD'):metric(L('空仓市值排名','Short value rank'),x.rank?'#'+x.rank:'—',L('按当期披露市值降序','By value, highest first')));
-   buttons.forEach(pair=>pair[0].setAttribute('aria-pressed',String(pair[1]===x.date)))
-  };
+ stopWeeks();
+ const ctrl=new AbortController();
+ activeWeeks=ctrl;
+ const alive=()=>currentMarket===m&&activeWeeks===ctrl&&!ctrl.signal.aborted;
+ const status=make('div','reportProgress'),progress=make('span'),retry=choice(L('重试未取得的周报','Retry missing reports'),()=>renderMarket());
+ status.setAttribute('role','status');retry.className='link';retry.hidden=true;status.append(progress,retry);
+ if(shown.some(has))card.append(status);
+ const dots=new Map(),lineItems=new Map(),stats=make('div','card shortMetrics');
+ const plot=make('div','growthPlot'),readout=make('div','');readout.id='barInfo';readout.setAttribute('aria-live','polite');
+ let selected=current;
+ const showValue=x=>x.exact!=null?num(x.exact):x.band?sizeLabel(x):L('未列示','Not listed');
+ const center=x=>x.exact??(x.band?(x.band[0]===1?x.band[1]/2:x.band[0]+x.band[1]/2):0);
+ function select(x){
+  selected=x;selectedShort=x.date;
+  const v=shortCells(x);
+  const stake=v[3]==='—'?'—':v[3]+'%';
+  const origin=x.imported?L('本机导入','Local import'):x.source==='sfc'?L('原表已核对','Verified report'):!x.band?L('未列示','Not listed'):x.failed?L('原表未取得','Report unavailable'):L('正在核对…','Verifying…');
+  const level=x.exact!=null?L('净空仓股数','Shares short'):x.band?L('空仓股数区间','Short shares · range'):L('净空仓股数','Shares short');
+  stats.replaceChildren(
+   metric(L('报告日','Date'),x.date,origin),
+   metric(level,showValue(x),L('周变化 ','WoW ')+growth(x.pct)),
+   metric(L('已发行股数','Shares in issue'),v[2],L('当日同类股本','Same share class')),
+   metric(L('空仓占比','Stake'),stake,L('占已发行股数','Of shares in issue')),
+   metric(L('股价 · 港元','Price · HK$'),v[4],L('按空仓市值反推','Implied by value')),
+   metric(L('空仓市值 · 百万港元','Value · HK$m'),v[5],x.rank?L('按市值排名 #','Rank by value #')+x.rank:L('空仓总市值','Short value'))
+  );
+  readout.textContent=x.date+' · '+(has(x)?showValue(x)+L(' 股',' shares')+' · '+L('周变化 ','WoW ')+growth(x.pct):L('未列示','Not listed'));
+  for(const [d,b] of dots)b.setAttribute('aria-pressed',String(d===x.date));
+  for(const [d,r] of lineItems)r.row.classList.toggle('isSelected',d===x.date)
+ }
+ const any=shown.some(has);
+ if(current&&any){
   for(const x of [...shown].reverse()){
    const button=choice('',()=>select(x)),bar=make('span');
-   button.title=x.date+' · '+(has(x)?sizeLabel(x):L('未列示','Not listed'));button.setAttribute('aria-label',button.title);
-   if(!has(x))button.className='missing';
-   bar.style.height=(has(x)?Math.max(x.exact===0||x.band?.[1]===0 ? 0.7 : 1,midpoint(x)/max*100):0)+'%';
-   button.append(bar);plot.append(button);buttons.push([button,x.date])
+   button.append(bar);plot.append(button);dots.set(x.date,button)
   }
-  const endLabels=make('div','between plotCaption');endLabels.append(make('span','',shown[shown.length-1].date),make('span','',shown[0].date));
-  select(current);root.append(stats);card.append(plot,endLabels,text,make('p','altHelp',L('点柱查看当周。柱高取股数区间中点，虚线代表未列示。占比使用同日股本，未取得则留空。','Tap a bar for that week. Heights use range midpoints. Dashes mark missing records. Stakes use same-day shares outstanding when available.')))
+  const labels=make('div','between plotCaption');labels.append(make('span','',shown[shown.length-1].date),make('span','',shown[0].date));
+  root.append(stats);card.append(plot,labels,readout,make('p','altHelp',L('点柱子看当周。实色为已核对或导入的股数，斜纹为区间中点，虚线为未列示。','Tap a bar for details. Solid bars show verified or imported counts, stripes show range midpoints, and dashes indicate no entry.')))
  }
  root.append(card);
  if(rows.length){
   const box=make('section','card tablecard altTable');
-  const title=make('div','topline between');title.append(make('h3','',L('历史报告','Report history')),make('span','little',L('共 '+shown.length+' 期',shown.length+' reports')));
-  const [wrap,body]=gridTable([L('报告日','Report date'),L('股数区间 / 精确值','Shares · range or exact'),L('周变化','WoW'),L('占股本','Stake'),L('市值排名','Value rank'),L('本地市值 (HK$)','Imported HK$'),L('原始周报','Report')],'weeklyTable');
+  const title=make('div','topline between');
+  title.append(make('h3','',L('历史报告','Report history')),make('span','little',L('共 '+shown.length+' 期',shown.length+' reports')));
+  const headings=L(['日期','空仓股数','已发行股数','占比 %','股价 HK$','市值 HK$m','周变化','市值排名','原表'],['Date','Shares short','Shares in issue','Stake %','Price','Value HK$m','WoW','Value rank','Report']);
+  const [wrap,body]=gridTable(headings,'weeklyTable');
   for(const x of shown){
-   const row=make('tr'),fileCell=make('td');
+   const row=make('tr'),fileCell=make('td'),dateCell=make('td');
    fileCell.append(outlink('CSV',sfcFile(x.date,x.rev)));
-   row.append(make('td','',x.date),make('td','',has(x)?sizeLabel(x):L('未列示','Not listed')),make('td',color(x.pct),growth(x.pct)),make('td','',positionLabel(x)),make('td','',x.rank?'#'+x.rank:'—'),make('td','',x.amount!=null?x.amount.toLocaleString('en-US'):'—'),fileCell);
-   body.append(row)
+   const jump=choice(x.date,()=>{select(x);stats.scrollIntoView({block:'nearest'})});
+   jump.className='datePick';jump.title=L('查看当周详情','View weekly details');
+   if(any)dateCell.append(jump);else dateCell.textContent=x.date;
+   const cells=Array.from({length:7},()=>make('td'));
+   row.append(dateCell,...cells,fileCell);body.append(row);lineItems.set(x.date,{row,cells})
   }
-  box.append(title,wrap,make('div','tablebottom little',L('股数区间下限含、上限不含。周变化按未取整股数计算。历史报告日与实际发布日期有时间差。','Ranges include the lower bound only. Weekly changes use unrounded counts. The publication date is later than the reporting date.')));root.append(box)
+  const explain=make('div','shortMethod');
+  explain.append(make('p','',L('占比＝净空仓股数 ÷ 当日同类已发行股数。股价按证监会当周空仓市值 ÷ 空仓股数反推，单位为港元。市值以百万港元计。','Stake uses same-day shares in issue for the same class. Price is the HK$ price implied by the reported value divided by shares short. Value is in HK$ millions.')),
+   make('p','',L('— 表示数据不足。未列示、没有报价和空仓股数为零分别处理。持仓日早于周报发布日。','A dash marks an unavailable value. Unlisted positions, unavailable prices and zero shares are distinct. Report dates precede publication.')));
+  box.append(title,wrap,explain);root.append(box)
  }
- root.append(make('p','little','Source: Copyright © Securities and Futures Commission · '+L('独立统计分析，周报通常滞后公布。','Independent analysis of weekly reports, published with a lag.')))
+ const attribution=make('p','little shortCredit','Source: Copyright © Securities and Futures Commission · ');
+ attribution.append(document.createTextNode(L('供个人查阅。浏览器通过 ','For personal viewing. Your browser retrieves SFC CSVs via ')),outlink('cors.dev','https://cors.dev/docs'),document.createTextNode(L(' 读取公开周报，核对 SHA-256 后在本机计算。该服务只收到周报地址，不含股票代码和自选列表。',' and checks SHA-256 locally. Only the report URL is requested, without your stock code or watchlist.')));
+ root.append(attribution);
+ const relevant=shown.filter(has);
+ function repaint(){
+  if(!alive())return;
+  updateGrowth(rows);
+  const max=Math.max(...shown.map(center),1);
+  for(const x of shown){
+   const vals=shortCells(x),item=lineItems.get(x.date);
+   if(item){
+    const fields=vals.slice(1).concat([growth(x.pct),x.rank?'#'+x.rank:'—']);
+    for(let i=0;i<fields.length;i++){
+     if(item.cells[i].textContent!==fields[i])item.cells[i].textContent=fields[i]
+    }
+    item.cells[5].className=color(x.pct);
+    item.cells[0].title=x.imported?L('本地 CSV','Local CSV'):x.exact!=null?L('已核对证监会原表','Verified SFC report'):x.band?L('分析区间 ','Size range ')+sizeLabel(x):L('未列示','Not listed')
+   }
+   const button=dots.get(x.date);
+   if(button){
+    button.title=x.date+' · '+showValue(x);button.setAttribute('aria-label',button.title);
+    button.classList.toggle('missing',!has(x));button.classList.toggle('estimate',x.exact==null&&!!x.band);
+    button.firstElementChild.style.height=(has(x)?Math.max(center(x)===0 ? .7 : 1,center(x)/max*100):0)+'%'
+   }
+  }
+  if(selected&&any)select(selected);
+  const ok=relevant.filter(x=>x.exact!=null).length,failed=relevant.filter(x=>x.failed).length,total=relevant.length;
+  const done=ok+failed===total;
+  progress.textContent=!done?L('正在核对周报原表 ','Checking reports ')+ok+' / '+total:failed?
+    L('已取得 '+ok+' / '+total+' 期精确值。缺失期显示区间，表中精确值留空。',ok+' / '+total+' exact reports. Missing figures are blank in the table and shown as ranges above.'):
+    L('已核对或导入 '+total+' 期原表 · 未列示的周次不计入',total+' reports verified or imported · Weeks without a position entry excluded');
+  retry.hidden=!(done&&failed);
+  status.classList.toggle('partial',done&&failed>0)
+ }
+ const queue=relevant.filter(x=>x.exact==null);
+ async function readNext(){
+  while(queue.length&&alive()){
+   const x=queue.shift();
+   try{
+    const saved=await requestWeek(x,ctrl.signal);
+    if(!alive())return;
+    const record=saved.get(code);
+    if(!record)throw new Error('Missing stock');
+    positionData(x,record,'sfc')
+   }catch{
+    if(!alive())return;
+    x.failed=true
+   }
+   repaint()
+  }
+ }
+ repaint();
+ for(let lane=0;lane<3;lane++)readNext()
 }
-
 all('#views button').forEach(b=>b.onclick=()=>setView(b.dataset.view));
 bindLabels();
 $('language').onclick=switchLanguage;
